@@ -1,0 +1,10 @@
+.* .*kernel.*: wireguard: WireGuard [0-9.]+ loaded\. See www\.wireguard\.com for information\.$
+.* .*kernel.*: wireguard: Copyright \(C\) [0-9-]+ Jason A\. Donenfeld <Jason@zx2c4\.com>\. All Rights Reserved\.$
+.* .*wg-quick.*: \[#\] ip link add .* type wireguard$
+.* .*wg-quick.*: \[#\] wg setconf .* /dev/fd/[0-9]+$
+.* .*wg-quick.*: \[#\] ip -[46] address add .* dev .*$
+.* .*wg-quick.*: \[#\] ip link set mtu [0-9]+ up dev .*$
+.* .*wg-quick.*: \[#\] resolvconf -a .* -m 0 -x$
+.* .*wg-quick.*: \[#\] ip -[46] route add .* dev .* table [0-9]+$
+.* .*wg-quick.*: \[#\] ip link delete dev .*$
+.* .*wg-quick.*: \[#\] resolvconf -d .* -f$
