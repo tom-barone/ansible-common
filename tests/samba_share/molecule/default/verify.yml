@@ -281,3 +281,23 @@
         that:
           - "'stream: [:test:$DATA]' in streams.stdout"
         msg: "alternate data stream missing: {{ streams.stdout }}"
+
+    - name: "Search the journal for the share config"
+      ansible.builtin.command:
+        argv:
+          - "journalctl"
+          - "--quiet"
+          # The brackets stop this task's own journal entry from matching
+          - "--grep=force group = user[s]"
+      register: "journal_share_config"
+      changed_when: false
+      failed_when: false
+
+    # Given the role wrote a multi-line share config
+    # When we search the journal for one of its lines
+    # Then Ansible has not logged it
+    - name: "Assert the share config is not logged to the journal"
+      ansible.builtin.assert:
+        that:
+          - "journal_share_config.stdout == ''"
+        msg: "share config was logged: {{ journal_share_config.stdout }}"
