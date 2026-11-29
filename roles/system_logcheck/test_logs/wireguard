@@ -1,0 +1,10 @@
+Nov 29 08:54:08 server wg-quick[59346]: [#] ip link add wg-exit-node type wireguard
+Nov 29 08:54:08 server wg-quick[59346]: [#] wg setconf wg-exit-node /dev/fd/63
+Nov 29 08:54:08 server kernel: wireguard: WireGuard 1.0.0 loaded. See www.wireguard.com for information.
+Nov 29 08:54:08 server kernel: wireguard: Copyright (C) 2015-2019 Jason A. Donenfeld <Jason@zx2c4.com>. All Rights Reserved.
+Nov 29 08:54:08 server wg-quick[59346]: [#] ip -4 address add 1.2.3.4/32 dev wg-exit-node
+Nov 29 08:54:08 server wg-quick[59346]: [#] ip link set mtu 1420 up dev wg-exit-node
+Nov 29 08:54:08 server wg-quick[59373]: [#] resolvconf -a wg-exit-node -m 0 -x
+Nov 29 08:54:08 server wg-quick[59346]: [#] ip -4 route add 0.0.0.0/0 dev wg-exit-node table 51820
+Nov 29 08:54:09 server wg-quick[59465]: [#] ip link delete dev wg-exit-node
+Nov 29 08:54:09 server wg-quick[59465]: [#] resolvconf -d wg-exit-node -f
