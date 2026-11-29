@@ -1,0 +1,229 @@
+# AI GENERATED - Tom Barone
+---
+# The test tailnet does not approve exit nodes, so no device can send
+# traffic through this one. The kernel is asked where it would route such
+# a packet instead.
+- name: "Verify"
+  hosts: "all"
+  vars:
+    wireguard: "wg-exit-node"
+    route_get: ["ip", "-json", "route", "get"]
+    # A packet arriving from a device on the tailnet
+    from_tailnet: ["from", "100.64.0.9", "iif", "tailscale0"]
+    uplink: "{{ (default_route.stdout | from_json)[0].dev }}"
+  tasks:
+    - name: "Get the default route of the machine"
+      ansible.builtin.command:
+        argv: ["ip", "-json", "route", "show", "default"]
+      register: "default_route"
+      changed_when: false
+
+    - name: "Get the WireGuard peers"
+      ansible.builtin.command:
+        argv: ["wg", "show", "{{ wireguard }}", "peers"]
+      register: "peers"
+      changed_when: false
+
+    # Given the role is applied with a VPN peer
+    # When WireGuard is asked for the peers of its interface
+    # Then it is that peer
+    - name: "Assert the WireGuard interface is up with the peer"
+      ansible.builtin.assert:
+        that:
+          - "peers.stdout == ('b' * 32) | b64encode"
+        msg: "Expected the peer of the role, got {{ peers.stdout }}"
+
+    - name: "Route a packet from the tailnet to the internet"
+      ansible.builtin.command:
+        argv: "{{ route_get + ['1.1.1.1'] + from_tailnet }}"
+      register: "exit_route"
+      changed_when: false
+
+    # Given the role is applied
+    # When a packet from the tailnet to the internet is routed
+    # Then it leaves through WireGuard
+    - name: "Assert exit node traffic leaves through WireGuard"
+      ansible.builtin.assert:
+        that:
+          - "(exit_route.stdout | from_json)[0].dev == wireguard"
+        msg: "Expected {{ wireguard }}, got {{ exit_route.stdout }}"
+
+    - name: "Route an IPv6 packet from the tailnet to the internet"
+      ansible.builtin.command:
+        argv:
+          - "ip"
+          - "-6"
+          - "route"
+          - "get"
+          - "2606:4700:4700::1111"
+          - "from"
+          - "fd7a:115c:a1e0::9"
+          - "iif"
+          - "tailscale0"
+      register: "exit_route_ipv6"
+      changed_when: false
+      failed_when: false
+
+    # Given the VPN has no IPv6 address
+    # When an IPv6 packet from the tailnet to the internet is routed
+    # Then it is refused
+    - name: "Assert IPv6 exit node traffic is refused"
+      ansible.builtin.assert:
+        that:
+          - "exit_route_ipv6.rc != 0"
+          - "'unreachable' in exit_route_ipv6.stderr"
+        msg: "Expected unreachable, got {{ exit_route_ipv6.stdout }}"
+
+    - name: "Route a packet from the tailnet to the local network"
+      ansible.builtin.command:
+        argv: >-
+          {{ route_get + [ansible_facts['default_ipv4']['gateway']]
+             + from_tailnet }}
+      register: "local_route"
+      changed_when: false
+
+    # Given the role is applied
+    # When a packet from the tailnet to the local network is routed
+    # Then it leaves through the machine's own connection
+    - name: "Assert traffic to the local network stays direct"
+      ansible.builtin.assert:
+        that:
+          - "(local_route.stdout | from_json)[0].dev == uplink"
+        msg: "Expected {{ uplink }}, got {{ local_route.stdout }}"
+
+    - name: "Route a packet of the machine's own to the internet"
+      ansible.builtin.command:
+        argv: "{{ route_get + ['1.1.1.1'] }}"
+      register: "own_route"
+      changed_when: false
+
+    # Given the role is applied
+    # When a packet of the machine's own to the internet is routed
+    # Then it leaves through the machine's own connection
+    - name: "Assert the machine's own traffic stays direct"
+      ansible.builtin.assert:
+        that:
+          - "(own_route.stdout | from_json)[0].dev == uplink"
+        msg: "Expected {{ uplink }}, got {{ own_route.stdout }}"
+
+    - name: "Route a packet to a Tailscale address"
+      ansible.builtin.command:
+        argv: "{{ route_get + ['100.100.100.100'] }}"
+      register: "tailnet_route"
+      changed_when: false
+
+    # Given the role is applied
+    # When a packet to a Tailscale address is routed
+    # Then it leaves through Tailscale
+    - name: "Assert traffic to the tailnet leaves through Tailscale"
+      ansible.builtin.assert:
+        that:
+          - "(tailnet_route.stdout | from_json)[0].dev == 'tailscale0'"
+        msg: "Expected tailscale0, got {{ tailnet_route.stdout }}"
+
+    - name: "Get the DNS settings of the WireGuard interface"
+      ansible.builtin.command:
+        argv: ["resolvectl", "{{ item }}", "{{ wireguard }}"]
+      loop:
+        - "dns"
+        - "domain"
+      register: "wireguard_dns"
+      changed_when: false
+
+    # Given the role is applied with a DNS server of the VPN
+    # When systemd-resolved is asked for the DNS servers of WireGuard
+    # Then it is that server
+    - name: "Assert the VPN's DNS server is used through WireGuard"
+      ansible.builtin.assert:
+        that:
+          - "'10.2.0.1' in wireguard_dns.results[0].stdout"
+        msg: "Expected 10.2.0.1, got {{ wireguard_dns.results[0].stdout }}"
+
+    # Given the role is applied
+    # When systemd-resolved is asked which names WireGuard resolves
+    # Then it is every name no other interface claims
+    - name: "Assert the VPN's DNS server resolves all other names"
+      ansible.builtin.assert:
+        that:
+          - "'~.' in wireguard_dns.results[1].stdout"
+        msg: "Expected ~., got {{ wireguard_dns.results[1].stdout }}"
+
+    - name: "Get /etc/resolv.conf"
+      ansible.builtin.stat:
+        path: "/etc/resolv.conf"
+      register: "resolv_conf"
+
+    # Given the role restarted Tailscale
+    # When /etc/resolv.conf is looked at
+    # Then it is still the systemd-resolved stub, not a file of Tailscale's
+    - name: "Assert Tailscale left /etc/resolv.conf to systemd-resolved"
+      ansible.builtin.assert:
+        that:
+          - >-
+            resolv_conf.stat.lnk_source
+            == '/run/systemd/resolve/stub-resolv.conf'
+        msg: "/etc/resolv.conf is not the systemd-resolved stub"
+
+    - name: "Get exit node advertisement"
+      ansible.builtin.command:
+        argv: ["tailscale", "get", "advertise-exit-node"]
+      register: "exit_node"
+      changed_when: false
+
+    # Given the role is applied
+    # When Tailscale is asked whether the node advertises an exit node
+    # Then it does
+    - name: "Assert the node advertises an exit node"
+      ansible.builtin.assert:
+        that:
+          - "exit_node.stdout == 'true'"
+        msg: "Expected true, got {{ exit_node.stdout }}"
+
+    - name: "Get systemd-networkd service status"
+      ansible.builtin.systemd:
+        name: "systemd-networkd.service"
+      register: "networkd_service"
+
+    - name: "Restart systemd-networkd"
+      ansible.builtin.systemd:
+        name: "systemd-networkd.service"
+        state: "restarted"
+      when: "networkd_service.status.ActiveState == 'active'"
+
+    - name: "Route a packet from the tailnet after the restart"
+      ansible.builtin.command:
+        argv: "{{ route_get + ['1.1.1.1'] + from_tailnet }}"
+      register: "exit_route_networkd"
+      changed_when: false
+
+    # Given systemd-networkd removes routing rules it did not create
+    # When it restarts and a packet from the tailnet is routed
+    # Then it still leaves through WireGuard
+    - name: "Assert the routing rules outlive a systemd-networkd restart"
+      ansible.builtin.assert:
+        that:
+          - "(exit_route_networkd.stdout | from_json)[0].dev == wireguard"
+        msg: "Expected {{ wireguard }}, got {{ exit_route_networkd.stdout }}"
+
+    # Kept last, as it takes the tunnel down
+    - name: "Stop the WireGuard tunnel"
+      ansible.builtin.systemd:
+        name: "wg-quick@{{ wireguard }}.service"
+        state: "stopped"
+
+    - name: "Route a packet from the tailnet without the tunnel"
+      ansible.builtin.command:
+        argv: "{{ route_get + ['1.1.1.1'] + from_tailnet }}"
+      register: "exit_route_down"
+      changed_when: false
+      failed_when: false
+
+    # Given the WireGuard tunnel is down
+    # When a packet from the tailnet to the internet is routed
+    # Then it is refused, not sent through the machine's own connection
+    - name: "Assert exit node traffic is refused without the tunnel"
+      ansible.builtin.assert:
+        that:
+          - "exit_route_down.rc != 0"
+          - "'unreachable' in exit_route_down.stderr"
+        msg: "Expected unreachable, got {{ exit_route_down.stdout }}"

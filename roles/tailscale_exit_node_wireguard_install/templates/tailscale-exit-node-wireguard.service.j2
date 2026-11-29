@@ -1,0 +1,25 @@
+# AI GENERATED - Tom Barone
+#
+# Every rule matches only packets arriving from the tailnet. They come after
+# Tailscale's own rules, which end at priority 5270:
+#   5300  the local network and subnet routes stay direct
+#   5310  everything else leaves through WireGuard
+#   5320  or not at all, when WireGuard is down and its table is empty
+[Unit]
+Description=Route Tailscale exit node traffic through WireGuard only
+Before=tailscaled.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=true
+{% for family in ["-4", "-6"] %}
+ExecStart=ip {{ family }} rule add pref 5300 iif tailscale0 lookup main suppress_prefixlength 0
+ExecStart=ip {{ family }} rule add pref 5310 iif tailscale0 lookup 51820
+ExecStart=ip {{ family }} rule add pref 5320 iif tailscale0 unreachable
+ExecStop=ip {{ family }} rule del pref 5300
+ExecStop=ip {{ family }} rule del pref 5310
+ExecStop=ip {{ family }} rule del pref 5320
+{% endfor %}
+
+[Install]
+WantedBy=multi-user.target

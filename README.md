@@ -39,6 +39,7 @@ A non-comprehensive list of the more interesting roles:
 | `system_smartmontools` | Install and configure [smartmontools](https://www.smartmontools.org/) to monitor disk health with emailed SMART alerts via the local MTA. |
 | `tailscale_exit_node_install` | Advertise a machine as a Tailscale exit node. |
 | `tailscale_exit_node_use` | Send a machine's internet traffic through a Tailscale exit node. |
+| `tailscale_exit_node_wireguard_install` | Advertise a machine as a Tailscale exit node that sends the internet traffic of the devices using it through a [WireGuard](https://www.wireguard.com/) VPN. |
 | `tailscale_install` | Connect to a [Tailscale](https://tailscale.com/) tailnet. |
 | `tailscale_subnet_router` | Configure Tailscale subnet routing with auto-discovery of local subnets. |
 | `traefik_install` | Install [Traefik](https://traefik.io/) reverse proxy with TLS passthrough and LetsEncrypt TLS terminated routes. |

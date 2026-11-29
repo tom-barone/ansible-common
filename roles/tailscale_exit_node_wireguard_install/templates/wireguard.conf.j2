@@ -1,0 +1,17 @@
+# AI GENERATED - Tom Barone
+[Interface]
+PrivateKey = {{ tailscale_exit_node_wireguard_install_private_key }}
+Address = {{ tailscale_exit_node_wireguard_install_addresses | join(", ") }}
+DNS = {{ tailscale_exit_node_wireguard_install_dns | join(", ") }}
+# wg-quick adds its routes to this table and no rules of its own. The rules
+# that send exit node traffic here are in
+# tailscale-exit-node-wireguard.service.
+Table = 51820
+
+[Peer]
+PublicKey = {{ tailscale_exit_node_wireguard_install_peer_public_key }}
+Endpoint = {{ tailscale_exit_node_wireguard_install_peer_endpoint }}
+# A default route for each address family the VPN gives an address in
+{% for address in tailscale_exit_node_wireguard_install_addresses %}
+AllowedIPs = {{ "::/0" if ":" in address else "0.0.0.0/0" }}
+{% endfor %}
