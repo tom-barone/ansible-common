@@ -1,0 +1,38 @@
+# AI GENERATED - Tom Barone
+---
+- name: "Prepare"
+  hosts: "all"
+  tasks:
+    - name: "Make apt resilient to transient CDN failures"
+      ansible.builtin.include_role:
+        name: "system_apt_retries"
+
+    # tailscale_install deletes any other device on the tailnet that has its
+    # hostname, so test runs at the same time must not share one
+    - name: "Set a hostname unique to the run"
+      ansible.builtin.hostname:
+        name: >-
+          tailscale-exit-node-wireguard-{{ lookup('env', 'TEST_RUN_ID') }}
+
+    # The cloud image already hands /etc/resolv.conf to systemd-resolved.
+    # With a plain file, as on a stock Debian install, Tailscale writes its
+    # DNS servers to that file, and the role has to move both over.
+    - name: "Use a plain /etc/resolv.conf with QEMU's DNS server"
+      ansible.builtin.copy:
+        dest: "/etc/resolv.conf"
+        mode: "0644"
+        content: |
+          nameserver 10.0.2.3
+
+    - name: "Install and connect Tailscale"
+      ansible.builtin.include_role:
+        name: "artis3n.tailscale.machine"
+      vars:
+        verbose: true
+        state: "latest"
+        tailscale_authkey: >-
+          {{ lookup('env', 'TAILSCALE_ANSIBLE_TEST_OAUTH_CLIENT_SECRET') }}
+        tailscale_tags:
+          - "ansible-test"
+        tailscale_oauth_ephemeral: true
+        tailscale_oauth_preauthorized: false

@@ -1,0 +1,13 @@
+# AI GENERATED - Tom Barone
+---
+- name: "Restart exit node routing rules"
+  ansible.builtin.systemd:
+    name: "tailscale-exit-node-wireguard.service"
+    state: "restarted"
+    daemon_reload: true
+
+- name: "Restart WireGuard tunnel"
+  ansible.builtin.systemd:
+    name: >-
+      wg-quick@{{ tailscale_exit_node_wireguard_install_interface }}.service
+    state: "restarted"

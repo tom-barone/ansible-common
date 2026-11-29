@@ -1,0 +1,20 @@
+# AI GENERATED - Tom Barone
+---
+# Required vars, each taken from the WireGuard config file of the VPN
+# provider:
+# [Interface] PrivateKey
+# tailscale_exit_node_wireguard_install_private_key: "aBcD...="
+# [Interface] Address
+# tailscale_exit_node_wireguard_install_addresses:
+#   - "10.2.0.2/32"
+# [Interface] DNS
+# tailscale_exit_node_wireguard_install_dns:
+#   - "10.2.0.1"
+# [Peer] PublicKey
+# tailscale_exit_node_wireguard_install_peer_public_key: "eFgH...="
+# [Peer] Endpoint. Prefer an IP address, since a hostname has to be
+# resolved before the tunnel is up.
+# tailscale_exit_node_wireguard_install_peer_endpoint: "203.0.113.1:51820"
+
+# Name of the WireGuard interface and of its wg-quick config
+tailscale_exit_node_wireguard_install_interface: "wg-exit-node"
