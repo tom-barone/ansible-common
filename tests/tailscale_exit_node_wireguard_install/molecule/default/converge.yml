@@ -1,0 +1,21 @@
+# AI GENERATED - Tom Barone
+---
+- name: "Converge"
+  hosts: "all"
+  tasks:
+    # No VPN answers at this endpoint. WireGuard comes up without one, which
+    # is enough to test where the kernel routes packets. Any 32 bytes make
+    # a WireGuard key.
+    - name: "Apply role under test"
+      ansible.builtin.include_role:
+        name: "tailscale_exit_node_wireguard_install"
+      vars:
+        tailscale_exit_node_wireguard_install_private_key: >-
+          {{ ('a' * 32) | b64encode }}
+        tailscale_exit_node_wireguard_install_addresses:
+          - "10.2.0.2/32"
+        tailscale_exit_node_wireguard_install_dns:
+          - "10.2.0.1"
+        tailscale_exit_node_wireguard_install_peer_public_key: >-
+          {{ ('b' * 32) | b64encode }}
+        tailscale_exit_node_wireguard_install_peer_endpoint: "192.0.2.1:51820"
