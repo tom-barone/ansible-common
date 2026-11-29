@@ -9,7 +9,9 @@ from pathlib import Path
 
 TESTS_DIR = Path("./tests").resolve()
 ROLES_DIR = Path("./roles").resolve()
-MOLECULE_DOCKER_IMAGE = "geerlingguy/docker-debian13-ansible:latest"  # Trixie
+BASE_DOCKER_IMAGE = "geerlingguy/docker-debian13-ansible:latest"  # Trixie
+# Built from BASE_DOCKER_IMAGE before the Docker scenarios run
+MOLECULE_DOCKER_IMAGE = "ansible-common-test"
 CACHE_DIR = Path(".cache").resolve()
 SSH_KEY = TESTS_DIR / "id_ed25519"
 PROXMOX_IMAGE_PLAYBOOK = TESTS_DIR / "proxmox_setup_test_image.yml"
@@ -89,6 +91,19 @@ def main():
         # Build the shared Proxmox VE image once before scenarios run in parallel
         cmd = ["uv", "run", "ansible-playbook", str(PROXMOX_IMAGE_PLAYBOOK)]
         if subprocess.run(cmd, cwd=TESTS_DIR, env=ENV).returncode != 0:
+            return 1
+
+    if any('name: "docker"' in (s / "molecule.yml").read_text() for s in scenarios):
+        # The base image has no package lists. For an hour after it is built,
+        # apt tasks with a cache_valid_time of an hour take the empty lists
+        # for a fresh cache, skip the update and find no packages. With the
+        # lists in the image, a cache that looks fresh is also a filled one.
+        dockerfile = (
+            f"FROM {BASE_DOCKER_IMAGE}\n"
+            "RUN apt-get --option Acquire::Retries=6 update --error-on=any\n"
+        )
+        cmd = ["docker", "build", "--quiet", "--tag", MOLECULE_DOCKER_IMAGE, "-"]
+        if subprocess.run(cmd, input=dockerfile, text=True).returncode != 0:
             return 1
 
     if not scenarios:
