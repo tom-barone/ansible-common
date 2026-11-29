@@ -70,6 +70,10 @@
     create: true
     mode: "0644"
     validate: "testparm --suppress-prompt %s"
+  vars:
+    # The multi-line block reaches the journal as lines with no prefix,
+    # which logcheck can't match
+    ansible_no_target_syslog: true
   notify: "Restart Samba"
 
 # smbpasswd -a adds the user or updates the password, so this converges
