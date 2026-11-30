@@ -32,3 +32,5 @@ Nov 28 07:26:14 server ot-recorder[24150]: http: GET /static/flags/__.png
 Nov 28 07:26:14 server ot-recorder[24150]: http: GET /static/defaultface.svg
 Nov 28 07:27:33 server ot-recorder[24150]: - 17:37:23 owntracks/person/phone               t=  tid=tb loc=-123.123,123.123 [__] Unknown (-123.123,123.123) (s000000)
 Nov 28 11:14:20 server ot-recorder[24150]: gcache_get: mdb_txn_begin: (-30783) MDB_BAD_RSLOT: Invalid reuse of reader locktable slot
+Nov 29 22:51:55 server ot-recorder[922]: * 11:01:04 owntracks/aaaaa/phone               t=p tid=aa loc=-11.11111,111.11111 [__] Unknown (-11.111111,111.111111) (a111111)
+Nov 29 22:51:55 server ot-recorder[922]: * 22:21:05 owntracks/bbb/iPhone                t=  tid=bb loc=-11.11111,111.11111 [__] Unknown (-11.111111,111.111111) (a111111)
