@@ -154,3 +154,4 @@
 .* .*tailscaled.*: bootstrapDNS\(".*", ".*"\) for "log\.tailscale\.com" = \[.*\]$
 .* .*tailscaled.*: setClientStatus: netmap expiry timer triggered after .*$
 .* .*tailscaled.*: peerapi: handleDNS fwd error: .*: context deadline exceeded$
+.* .*tailscaled.*: netstack: decrementing connsInFlightByClient\[.*\] because the packet was not handled; new value is [0-9]+$
