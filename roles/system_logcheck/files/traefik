@@ -1,3 +1,7 @@
 .* .*traefik.*: .*ERR Cannot retrieve the ACME challenge for .* providerName=acme$
 .* .*traefik.*: .*ERR Unable to get token error="missing token" providerName=acme$
 .* .*traefik.*: .*ERR Error while handling TCP connection error=".*: read: connection reset by peer"$
+.* .*traefik.*: .*ERR Error while handling TCP connection error=".*: local error: tls: bad record MAC"$
+.* .*traefik.*: .*ERR Error while handling TCP connection error=".*: tls: no cipher suite supported by both client and server; client offered: \[.*\]"$
+.* .*traefik.*: .*ERR Error while handling TCP connection error=".*: tls: client requested unsupported application protocols \(\[.*\]\)"$
+.* .*traefik.*: .*ERR Error while handling TCP connection error=".*: tls: client offered only unsupported versions: \[.*\]"$
