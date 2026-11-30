@@ -153,3 +153,4 @@
 .* .*tailscaled.*: bootstrapDNS\(".*", ".*"\) for "log\.tailscale\.com" error: .*$
 .* .*tailscaled.*: bootstrapDNS\(".*", ".*"\) for "log\.tailscale\.com" = \[.*\]$
 .* .*tailscaled.*: setClientStatus: netmap expiry timer triggered after .*$
+.* .*tailscaled.*: peerapi: handleDNS fwd error: .*: context deadline exceeded$
