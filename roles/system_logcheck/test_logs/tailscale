@@ -199,3 +199,4 @@ Nov 03 18:25:13 server tailscaled[244342]: trying bootstrapDNS("derp7f.tailscale
 Nov 03 18:25:13 server tailscaled[244342]: bootstrapDNS("derp7f.tailscale.com", "2600:3c18::2000:acff:fe8e:3ed5") for "log.tailscale.com" error: Get "https://derp7f.tailscale.com/bootstrap-dns?q=log.tailscale.com": dial tcp [2600:3c18::2000:acff:fe8e:3ed5]:443: connect: network is unreachable
 Nov 20 23:20:19 server tailscaled[2435874]: setClientStatus: netmap expiry timer triggered after 5h26m5.547725472s
 Nov 29 14:51:46 server tailscaled[735]: peerapi: handleDNS fwd error: waiting for response or error from [127.0.0.53:53]: context deadline exceeded
+Nov 30 01:55:26 server tailscaled[735]: netstack: decrementing connsInFlightByClient[100.116.20.108] because the packet was not handled; new value is 0
