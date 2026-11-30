@@ -5,3 +5,4 @@
 .* .*traefik.*: .*ERR Error while handling TCP connection error=".*: tls: no cipher suite supported by both client and server; client offered: \[.*\]"$
 .* .*traefik.*: .*ERR Error while handling TCP connection error=".*: tls: client requested unsupported application protocols \(\[.*\]\)"$
 .* .*traefik.*: .*ERR Error while handling TCP connection error=".*: tls: client offered only unsupported versions: \[.*\]"$
+.* .*traefik.*: .*ERR Error while dialing backend error="dial tcp: lookup .* on 127\.0\.0\.53:53: server misbehaving"$
