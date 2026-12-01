@@ -19,3 +19,4 @@
 .* .*gnome-character.*: JS LOG: Characters Application (started|exiting)$
 .* .*gnome-calendar.*: Running Calendar as a service$
 .* .*totem.*: grl_log_valist: assertion 'domain' failed$
+.* .*nautilus.*: Broken accounting of active state for widget 0x[0-9a-f]+\(Gtk[A-Za-z]+\)$

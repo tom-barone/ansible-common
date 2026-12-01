@@ -35,3 +35,4 @@ Oct 28 21:48:12 server dbus-daemon[2454]: [session uid=1001 pid=2454 pidfd=5] Ac
 Oct 28 21:48:12 server gnome-calendar[73541]: Running Calendar as a service
 Oct 28 21:48:24 server gnome-character[73543]: JS LOG: Characters Application exiting
 Dec 01 09:41:15 server totem[521596]: grl_log_valist: assertion 'domain' failed
+Dec 01 09:41:47 server nautilus[436064]: Broken accounting of active state for widget 0x561c82134af0(GtkPopoverMenu)
