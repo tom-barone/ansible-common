@@ -113,3 +113,4 @@ Oct 28 21:49:04 server xrdp-chansrv[2497]: [ERROR] clipboard_event_selection_req
 Oct 28 21:48:12 server org.gnome.NautilusPreviewer[73737]: libEGL warning: failed to open /dev/dri/renderD129: Permission denied
 Oct 28 21:48:12 server org.gnome.NautilusPreviewer[73737]: libEGL warning: failed to open /dev/dri/card0: Permission denied
 Dec 01 09:38:16 server xrdp-sesman[341143]: rdpClientConRecv: g_sck_recv failed(returned -1)
+Dec 01 09:39:59 server xrdp-chansrv[341164]: [ERROR] clipboard_c2s_in_files: Bad number of files in list (1196314761)
