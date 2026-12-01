@@ -18,3 +18,4 @@
 .* .*nautilus.*: Connecting to org\.freedesktop\.Tracker3\.Miner\.Files$
 .* .*gnome-character.*: JS LOG: Characters Application (started|exiting)$
 .* .*gnome-calendar.*: Running Calendar as a service$
+.* .*totem.*: grl_log_valist: assertion 'domain' failed$
