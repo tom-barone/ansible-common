@@ -1,0 +1,3 @@
+Dec 01 09:40:57 server bluetoothd[1098]: Player registered: sender=:1.1102 path=/_1_169
+Dec 01 09:40:57 server bluetoothd[1098]: profiles/audio/media.c:parse_int32_metadata() expected DBUS_TYPE_INT32 got DBUS_TYPE_UINT32
+Dec 01 09:41:15 server bluetoothd[1098]: Player unregistered: sender=:1.1102 path=/_1_169

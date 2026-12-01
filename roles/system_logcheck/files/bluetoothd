@@ -1,0 +1,2 @@
+.* .*bluetoothd.*: Player (un)?registered: sender=:[0-9.]+ path=/.*$
+.* .*bluetoothd.*: profiles/audio/media\.c:parse_int32_metadata\(\) expected DBUS_TYPE_INT32 got DBUS_TYPE_UINT32$
