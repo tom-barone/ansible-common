@@ -112,3 +112,4 @@ Oct 28 21:48:51 server xrdp-sesman[2483]: rdpkeybBell:
 Oct 28 21:49:04 server xrdp-chansrv[2497]: [ERROR] clipboard_event_selection_request: unknown target text/plain;charset=utf-8
 Oct 28 21:48:12 server org.gnome.NautilusPreviewer[73737]: libEGL warning: failed to open /dev/dri/renderD129: Permission denied
 Oct 28 21:48:12 server org.gnome.NautilusPreviewer[73737]: libEGL warning: failed to open /dev/dri/card0: Permission denied
+Dec 01 09:38:16 server xrdp-sesman[341143]: rdpClientConRecv: g_sck_recv failed(returned -1)
