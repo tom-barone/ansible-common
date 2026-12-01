@@ -40,7 +40,7 @@
 .* .*xrdp.*: \[ERROR\] (xrdp_sec_recv: xrdp_mcs_recv|xrdp_rdp_recv: xrdp_sec_recv|libxrdp_process_data: xrdp_rdp_recv|xrdp_process_data_in: xrdp_process_loop) failed$
 .* .*xrdp.*: \[ERROR\] SSL_shutdown: Failure in SSL library \(protocol error\?\)$
 .* .*xrdp.*: \[ERROR\] SSL: error:0A000126:SSL routines::unexpected eof while reading$
-.* .*xrdp-sesman.*: rdpClientConRecv: g_sck_recv failed\(returned 0\)$
+.* .*xrdp-sesman.*: rdpClientConRecv: g_sck_recv failed\(returned (0|-1)\)$
 .* .*xrdp-sesman.*: rdpClientConRecvMsg: error$
 .* .*xrdp-sesman.*: rdpClientConCheck: rdpClientConGotData failed$
 .* .*xrdp-sesman.*: rdpClientConDisconnect:$
