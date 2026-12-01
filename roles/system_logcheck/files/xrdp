@@ -48,4 +48,5 @@
 .* .*xrdp.*: rfxcodec_encode_create: got [a-z0-9.]+$
 .* .*xrdp-sesman.*: rdpkeybBell:$
 .* .*xrdp-chansrv.*: \[ERROR\] clipboard_event_selection_request: unknown target .*$
+.* .*xrdp-chansrv.*: \[ERROR\] clipboard_c2s_in_files: Bad number of files in list \([0-9]+\)$
 .* .*: libEGL warning: failed to open /dev/dri/(card|renderD)[0-9]+: Permission denied$
