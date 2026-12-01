@@ -20,3 +20,4 @@
 .* .*gnome-calendar.*: Running Calendar as a service$
 .* .*totem.*: grl_log_valist: assertion 'domain' failed$
 .* .*nautilus.*: Broken accounting of active state for widget 0x[0-9a-f]+\(Gtk[A-Za-z]+\)$
+.* .*gnome-shell.*: Can't update stage views actor .* is on because it needs an allocation\.$
