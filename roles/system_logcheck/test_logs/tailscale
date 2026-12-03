@@ -201,3 +201,4 @@ Nov 20 23:20:19 server tailscaled[2435874]: setClientStatus: netmap expiry timer
 Nov 29 14:51:46 server tailscaled[735]: peerapi: handleDNS fwd error: waiting for response or error from [127.0.0.53:53]: context deadline exceeded
 Nov 30 01:55:26 server tailscaled[735]: netstack: decrementing connsInFlightByClient[100.116.20.108] because the packet was not handled; new value is 0
 Dec 02 01:46:10 server tailscaled[735]: peerapi: handleDNS fwd error: waiting for response or error from [127.0.0.53:53]: context canceled
+Dec 03 05:16:41 server tailscaled[131840]: opened 2 of 2 TUN queues

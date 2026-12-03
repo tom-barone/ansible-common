@@ -155,3 +155,4 @@
 .* .*tailscaled.*: setClientStatus: netmap expiry timer triggered after .*$
 .* .*tailscaled.*: peerapi: handleDNS fwd error: .*: context (deadline exceeded|canceled)$
 .* .*tailscaled.*: netstack: decrementing connsInFlightByClient\[.*\] because the packet was not handled; new value is [0-9]+$
+.* .*tailscaled.*: opened [0-9]+ of [0-9]+ TUN queues$
