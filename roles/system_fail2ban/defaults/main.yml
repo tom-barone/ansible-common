@@ -1,2 +1,4 @@
 ---
 system_fail2ban_backend: "systemd"
+# Ports that OpenSSH listens on. Bans apply to these ports.
+system_fail2ban_ssh_ports: [22]

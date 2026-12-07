@@ -4,3 +4,4 @@ backend = {{ system_fail2ban_backend }}
 
 [sshd]
 enabled = true
+port = {{ system_fail2ban_ssh_ports | join(',') }}
