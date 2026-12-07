@@ -1,0 +1,8 @@
+Dec 07 03:02:02 server backup.sh[25227]: 2026-12-07 03:02:02.295 P00   INFO: execute backup stop and wait for all WAL segments to archive
+Dec 07 03:02:02 server backup.sh[25227]: 2026-12-07 03:02:02.335 P00   INFO: backup stop archive = 000000010000000000000006, lsn = 0/6003740
+Dec 07 03:02:02 server backup.sh[25227]: 2026-12-07 03:02:02.533 P00   INFO: check archive for segment(s) 000000010000000000000006:000000010000000000000006
+Dec 07 03:02:02 server backup.sh[25227]: 2026-12-07 03:02:02.747 P00   INFO: new backup label = 20261207-030051F
+Dec 07 03:02:03 server backup.sh[25227]: 2026-12-07 03:02:03.103 P00   INFO: full backup size = 55.5MB, file total = 2464
+Dec 07 03:02:03 server backup.sh[25227]: 2026-12-07 03:02:03.103 P00   INFO: backup command end: completed successfully (71471ms)
+Dec 07 03:02:03 server backup.sh[25227]: 2026-12-07 03:02:03.103 P00   INFO: expire command begin 2.60.1: --exec-id=425-eefbc83f --log-level-console=info --log-level-file=off --repo=1 --repo1-cipher-pass=<redacted> --repo1-cipher-type=aes-256-cbc --repo1-path=/backups/postgres --repo1-retention-full=4 --repo1-s3-bucket=example --repo1-s3-endpoint=s3.ap-southeast-2.wasabisys.com --repo1-s3-key=<redacted> --repo1-s3-key-secret=<redacted> --repo1-s3-region=ap-southeast-2 --repo1-s3-uri-style=path --repo1-type=s3 --stanza=main
+Dec 07 03:02:03 server backup.sh[25227]: 2026-12-07 03:02:03.149 P00   INFO: expire command end: completed successfully (46ms)
