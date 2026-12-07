@@ -4,3 +4,6 @@
 #   or latest if not specified
 
 docker_install_storage_driver: ""
+
+# Pull Docker Hub images through these mirrors, e.g. "https://mirror.gcr.io"
+docker_install_registry_mirrors: []
