@@ -1,18 +1,24 @@
 ---
-- name: "Create Docker config directory"
-  ansible.builtin.file:
-    path: "/etc/docker"
-    state: "directory"
-    mode: "0755"
-  when: "docker_install_storage_driver | length > 0"
+- name: "Configure the Docker daemon"
+  vars:
+    # Settings left empty stay out of the file
+    _config: >-
+      {{ {'storage-driver': docker_install_storage_driver,
+          'registry-mirrors': docker_install_registry_mirrors}
+         | dict2items | selectattr('value') | items2dict }}
+  when: "_config | length > 0"
+  block:
+    - name: "Create Docker config directory"
+      ansible.builtin.file:
+        path: "/etc/docker"
+        state: "directory"
+        mode: "0755"
 
-- name: "Set Docker storage driver"
-  ansible.builtin.copy:
-    content: >-
-      {"storage-driver": "{{ docker_install_storage_driver }}"}
-    dest: "/etc/docker/daemon.json"
-    mode: "0644"
-  when: "docker_install_storage_driver | length > 0"
+    - name: "Write Docker daemon config"
+      ansible.builtin.copy:
+        content: "{{ _config | to_json }}"
+        dest: "/etc/docker/daemon.json"
+        mode: "0644"
 
 - name: "Install dependencies"
   ansible.builtin.apt:
