@@ -22,6 +22,7 @@
         that:
           - "'bantime = 48h' in content"
           - "'enabled = true' in content"
+          - "'port = 2222' in content"
         msg: "jail.local missing expected configuration"
 
     - name: "Check fail2ban service is running"
