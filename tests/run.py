@@ -15,6 +15,8 @@ MOLECULE_DOCKER_IMAGE = "ansible-common-test"
 CACHE_DIR = Path(".cache").resolve()
 SSH_KEY = TESTS_DIR / "id_ed25519"
 PROXMOX_IMAGE_PLAYBOOK = TESTS_DIR / "proxmox_setup_test_image.yml"
+# Settings shared by every scenario
+MOLECULE_BASE_CONFIG = TESTS_DIR / "molecule_base.yml"
 ENV = {
     **os.environ,
     "ANSIBLE_ROLES_PATH": str(ROLES_DIR),
@@ -36,7 +38,8 @@ def find_molecule_scenarios(root: Path):
 
 def run_test(path: Path, no_capture: bool):
     test_dir = path.parent
-    cmd = ["uv", "run", "molecule", "--debug", "test"]
+    base_config = ["--base-config", str(MOLECULE_BASE_CONFIG)]
+    cmd = ["uv", "run", "molecule", *base_config, "--debug", "test"]
     env = {
         **ENV,
         "TEST_NAME": str(test_dir.relative_to(TESTS_DIR)).replace(os.sep, "_"),
