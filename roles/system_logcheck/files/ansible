@@ -1,3 +1,10 @@
 .* .*python.*: ansible.*Invoked.*$
 .* .*ansible.*: Invoked.*$
 .*expand_argument_vars=.* stdin_add_newline=.* strip_empty_ends=.*
+.* .*ansible-async_wrapper\.py.*: Starting module and watcher$
+.* .*ansible-async_wrapper\.py.*: Start module \([0-9]+\)$
+.* .*ansible-async_wrapper\.py.*: Return async_wrapper task started\.$
+.* .*ansible-async_wrapper\.py.*: Start watching [0-9]+ \([0-9]+\)$
+.* .*ansible-async_wrapper\.py.*: [0-9]+ still running \([0-9]+\)$
+.* .*ansible-async_wrapper\.py.*: Module complete \([0-9]+\)$
+.* .*ansible-async_wrapper\.py.*: Done in kid B\.$
