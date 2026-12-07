@@ -9,3 +9,10 @@ Mar 03 15:48:56 forgejo ansible-ansible.legacy.command[46903]: Invoked with _raw
 Mar 03 15:48:59 forgejo ansible-ansible.builtin.apt[48017]: Invoked with cache_valid_time=3600 name=['gnupg',
 Apr 06 07:39:12 localhost ansible-ansible.builtin.service_facts[1138]: Invoked
 Apr 06 10:31:01 jqc-pr-83 python3[6255]: ansible-ansible.builtin.service_facts Invoked
+Dec 07 01:27:22 server ansible-async_wrapper.py[4535]: Starting module and watcher
+Dec 07 01:27:22 server ansible-async_wrapper.py[4536]: Start module (4536)
+Dec 07 01:27:22 server ansible-async_wrapper.py[4532]: Return async_wrapper task started.
+Dec 07 01:27:22 server ansible-async_wrapper.py[4535]: Start watching 4536 (130)
+Dec 07 01:27:27 server ansible-async_wrapper.py[4535]: 4536 still running (125)
+Dec 07 01:27:28 server ansible-async_wrapper.py[4536]: Module complete (4536)
+Dec 07 01:27:32 server ansible-async_wrapper.py[4535]: Done in kid B.
