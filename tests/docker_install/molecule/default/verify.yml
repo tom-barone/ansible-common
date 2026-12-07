@@ -25,6 +25,20 @@
       ansible.builtin.command: "docker compose version"
       changed_when: false
 
+    # Given the registry mirror set for all tests in tests/molecule_base.yml
+    # When the role installs Docker
+    # Then the Docker daemon pulls Docker Hub images through that mirror
+    - name: "Read Docker daemon info"
+      ansible.builtin.command: "docker info"
+      register: "docker_info"
+      changed_when: false
+
+    - name: "Assert Docker daemon uses the registry mirror"
+      ansible.builtin.assert:
+        that:
+          - "'https://mirror.gcr.io' in docker_info.stdout"
+        msg: "Docker daemon does not use the registry mirror"
+
     - name: "Run hello-world container"
       ansible.builtin.command: "docker run --rm hello-world"
       changed_when: false

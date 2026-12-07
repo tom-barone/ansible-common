@@ -1,0 +1,11 @@
+# AI GENERATED - Tom Barone
+---
+# Merged under the molecule.yml of every scenario by tests/run.py
+provisioner:
+  inventory:
+    group_vars:
+      all:
+        # Docker Hub limits anonymous pulls by IP address,
+        # and CI runners share addresses
+        docker_install_registry_mirrors:
+          - "https://mirror.gcr.io"
