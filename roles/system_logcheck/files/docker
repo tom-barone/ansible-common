@@ -14,3 +14,4 @@
 .* .*dockerd.*: .*level=error.*failed to cleanup.*snapshot.*does not exist: not found.*$
 .* .*systemd.*: Closed docker\.socket.*$
 .* .*dockerd.*: .*level=error.*Failed to get event.*error reading from server: EOF.*$
+.* .*dockerd.*: .*level=error.*healthcheck failed fatally.*only one connection allowed.*$
