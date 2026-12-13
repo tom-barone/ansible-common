@@ -1,1 +1,5 @@
 .* .*wsdd2.*: llmnr-tcp-v[46]: open_ep: bind: Address already in use$
+.* .*wsdd2.*: 'Terminated' signal received\.$
+.* .*wsdd2.*: terminating\.$
+.* .*wsdd2.*: starting\.$
+.* .*wsdd2.*: cannot read (additional dns hostnames|netbios aliases) from testparm$
