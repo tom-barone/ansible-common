@@ -18,3 +18,5 @@
 .* .*smartd.*: Device: /dev/.*, is SMART capable\. Adding to "monitor" list\.$
 .* .*smartd.*: Device: /dev/.*, state (read from|written to) /var/lib/smartmontools/smartd\..*\.state$
 .* .*smartd.*: Device: /dev/.*, initial Temperature is [0-9]+ Celsius \(Min/Max [0-9]+/[0-9]+\)$
+.* .*smartd.*: Device: /dev/.*, old test of type [A-Z] not run at .*, starting now\.$
+.* .*smartd.*: Device: /dev/.*, skip scheduled (Short|Long) Self-Test; [0-9]+% remaining of current Self-Test\.$
