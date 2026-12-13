@@ -2,3 +2,19 @@
 .* .*smartd.*: Device: /dev/.* \[SAT\], starting scheduled (Short|Long) Self-Test\.$
 .* .*smartd.*: Device: /dev/.* \[SAT\], previous self-test completed without error$
 .* .*smartd.*: Device: /dev/.* \[SAT\], self-test in progress, [0-9]+% remaining$
+.* .*smartd.*: smartmontools\.service: Referenced but unset environment variable evaluates to an empty string: smartd_opts$
+.* .*smartd.*: smartd [0-9.]+ .* \(local build\)$
+.* .*smartd.*: Opened configuration file /etc/smartd\.conf$
+.* .*smartd.*: Configuration file /etc/smartd\.conf parsed\.$
+.* .*smartd.*: Monitoring [0-9]+ ATA/SATA, [0-9]+ SCSI/SAS and [0-9]+ NVMe devices$
+.* .*smartd.*: Device: /dev/.*, type changed from 'scsi' to 'sat'$
+.* .*smartd.*: Device: /dev/.*, opened$
+.* .*smartd.*: Device: /dev/.*, .*, S/N:.*, FW:.*$
+.* .*smartd.*: Device: /dev/.*, found in smartd database .*$
+.* .*smartd.*: Device: /dev/.*, enabled SMART Attribute Autosave\.$
+.* .*smartd.*: Device: /dev/.*, can't monitor (Current_Pending_Sector|Offline_Uncorrectable) count - no Attribute [0-9]+$
+.* .*smartd.*: Device: /dev/.*, SMART Automatic Offline Testing unsupported\.\.\.$
+.* .*smartd.*: Device: /dev/.*, enabled SMART Automatic Offline Testing\.$
+.* .*smartd.*: Device: /dev/.*, is SMART capable\. Adding to "monitor" list\.$
+.* .*smartd.*: Device: /dev/.*, state (read from|written to) /var/lib/smartmontools/smartd\..*\.state$
+.* .*smartd.*: Device: /dev/.*, initial Temperature is [0-9]+ Celsius \(Min/Max [0-9]+/[0-9]+\)$

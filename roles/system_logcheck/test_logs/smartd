@@ -3,3 +3,37 @@ Oct 30 02:29:20 server smartd[214068]: Device: /dev/disk/by-id/wwn-0x5000c500e89
 Oct 30 02:59:15 server smartd[214068]: Device: /dev/disk/by-id/wwn-0x5ace42e070430146 [SAT], previous self-test completed without error
 Nov 07 03:11:14 server smartd[257091]: Device: /dev/disk/by-id/wwn-0x5ace42e070430146 [SAT], starting scheduled Long Self-Test.
 Nov 07 03:41:14 server smartd[257091]: Device: /dev/disk/by-id/wwn-0x5ace42e070430146 [SAT], self-test in progress, 20% remaining
+Dec 11 15:25:39 server (smartd)[73649]: smartmontools.service: Referenced but unset environment variable evaluates to an empty string: smartd_opts
+Dec 11 15:25:39 server smartd[73649]: smartd 7.4 2023-08-01 r5530 [x86_64-linux-6.12.121+deb13-amd64] (local build)
+Dec 11 15:25:39 server smartd[73649]: Opened configuration file /etc/smartd.conf
+Dec 11 15:25:39 server smartd[73649]: Configuration file /etc/smartd.conf parsed.
+Dec 11 15:25:39 server smartd[73649]: Device: /dev/disk/by-id/wwn-0x5000000000000001, type changed from 'scsi' to 'sat'
+Dec 11 15:25:39 server smartd[73649]: Device: /dev/disk/by-id/wwn-0x5000000000000001 [SAT], opened
+Dec 11 15:25:39 server smartd[73649]: Device: /dev/disk/by-id/wwn-0x5000000000000001 [SAT], SanDisk SDSSDA240G, S/N:000000000001, WWN:5-000000-000000001, FW:Z32080RL, 240 GB
+Dec 11 15:25:39 server smartd[73649]: Device: /dev/disk/by-id/wwn-0x5000000000000001 [SAT], found in smartd database 7.3/5528: SandForce Driven SSDs
+Dec 11 15:25:39 server smartd[73649]: Device: /dev/disk/by-id/wwn-0x5000000000000001 [SAT], enabled SMART Attribute Autosave.
+Dec 11 15:25:39 server smartd[73649]: Device: /dev/disk/by-id/wwn-0x5000000000000001 [SAT], can't monitor Current_Pending_Sector count - no Attribute 197
+Dec 11 15:25:39 server smartd[73649]: Device: /dev/disk/by-id/wwn-0x5000000000000001 [SAT], can't monitor Offline_Uncorrectable count - no Attribute 198
+Dec 11 15:25:39 server smartd[73649]: Device: /dev/disk/by-id/wwn-0x5000000000000001 [SAT], SMART Automatic Offline Testing unsupported...
+Dec 11 15:25:39 server smartd[73649]: Device: /dev/disk/by-id/wwn-0x5000000000000001 [SAT], enabled SMART Automatic Offline Testing.
+Dec 11 15:25:39 server smartd[73649]: Device: /dev/disk/by-id/wwn-0x5000000000000001 [SAT], is SMART capable. Adding to "monitor" list.
+Dec 11 15:25:39 server smartd[73649]: Device: /dev/disk/by-id/wwn-0x5000000000000001 [SAT], state read from /var/lib/smartmontools/smartd.SanDisk_SDSSDA240G-000000000001.ata.state
+Dec 11 15:25:39 server smartd[73649]: Device: /dev/disk/by-id/wwn-0x5000000000000002, type changed from 'scsi' to 'sat'
+Dec 11 15:25:39 server smartd[73649]: Device: /dev/disk/by-id/wwn-0x5000000000000002 [SAT], opened
+Dec 11 15:25:39 server smartd[73649]: Device: /dev/disk/by-id/wwn-0x5000000000000002 [SAT], WDC WD10EZRX-00A8LB0, S/N:WD-WCC000000002, WWN:5-000000-000000002, FW:01.01A01, 1.00 TB
+Dec 11 15:25:39 server smartd[73649]: Device: /dev/disk/by-id/wwn-0x5000000000000002 [SAT], found in smartd database 7.3/5528: Western Digital Green
+Dec 11 15:25:39 server smartd[73649]: Device: /dev/disk/by-id/wwn-0x5000000000000002 [SAT], enabled SMART Attribute Autosave.
+Dec 11 15:25:39 server smartd[73649]: Device: /dev/disk/by-id/wwn-0x5000000000000002 [SAT], enabled SMART Automatic Offline Testing.
+Dec 11 15:25:39 server smartd[73649]: Device: /dev/disk/by-id/wwn-0x5000000000000002 [SAT], is SMART capable. Adding to "monitor" list.
+Dec 11 15:25:39 server smartd[73649]: Device: /dev/disk/by-id/wwn-0x5000000000000002 [SAT], state read from /var/lib/smartmontools/smartd.WDC_WD10EZRX_00A8LB0-WD_WCC000000002.ata.state
+Dec 11 15:25:39 server smartd[73649]: Device: /dev/disk/by-id/nvme-KINGSTON_SNV3S500G_0000000000000003, opened
+Dec 11 15:25:39 server smartd[73649]: Device: /dev/disk/by-id/nvme-KINGSTON_SNV3S500G_0000000000000003, KINGSTON SNV3S500G, S/N:0000000000000003, FW:SDQ00103, NSID:1
+Dec 11 15:25:39 server smartd[73649]: Device: /dev/disk/by-id/nvme-KINGSTON_SNV3S500G_0000000000000003, is SMART capable. Adding to "monitor" list.
+Dec 11 15:25:39 server smartd[73649]: Device: /dev/disk/by-id/nvme-KINGSTON_SNV3S500G_0000000000000003, state read from /var/lib/smartmontools/smartd.KINGSTON_SNV3S500G-0000000000000003-n1.nvme.state
+Dec 11 15:25:39 server smartd[73649]: Monitoring 2 ATA/SATA, 0 SCSI/SAS and 1 NVMe devices
+Dec 11 15:25:39 server smartd[73649]: Device: /dev/disk/by-id/wwn-0x5000000000000001 [SAT], initial Temperature is 21 Celsius (Min/Max 17/40)
+Dec 11 15:25:39 server smartd[73649]: Device: /dev/disk/by-id/wwn-0x5000000000000002 [SAT], initial Temperature is 27 Celsius (Min/Max 22/32)
+Dec 11 15:25:39 server smartd[73649]: Device: /dev/disk/by-id/nvme-KINGSTON_SNV3S500G_0000000000000003, initial Temperature is 54 Celsius (Min/Max 50/54)
+Dec 11 15:25:39 server smartd[73649]: Device: /dev/disk/by-id/wwn-0x5000000000000001 [SAT], state written to /var/lib/smartmontools/smartd.SanDisk_SDSSDA240G-000000000001.ata.state
+Dec 11 15:25:39 server smartd[73649]: Device: /dev/disk/by-id/wwn-0x5000000000000002 [SAT], state written to /var/lib/smartmontools/smartd.WDC_WD10EZRX_00A8LB0-WD_WCC000000002.ata.state
+Dec 11 15:25:39 server smartd[73649]: Device: /dev/disk/by-id/nvme-KINGSTON_SNV3S500G_0000000000000003, state written to /var/lib/smartmontools/smartd.KINGSTON_SNV3S500G-0000000000000003-n1.nvme.state
