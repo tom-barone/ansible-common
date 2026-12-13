@@ -37,3 +37,6 @@ Dec 11 15:25:39 server smartd[73649]: Device: /dev/disk/by-id/nvme-KINGSTON_SNV3
 Dec 11 15:25:39 server smartd[73649]: Device: /dev/disk/by-id/wwn-0x5000000000000001 [SAT], state written to /var/lib/smartmontools/smartd.SanDisk_SDSSDA240G-000000000001.ata.state
 Dec 11 15:25:39 server smartd[73649]: Device: /dev/disk/by-id/wwn-0x5000000000000002 [SAT], state written to /var/lib/smartmontools/smartd.WDC_WD10EZRX_00A8LB0-WD_WCC000000002.ata.state
 Dec 11 15:25:39 server smartd[73649]: Device: /dev/disk/by-id/nvme-KINGSTON_SNV3S500G_0000000000000003, state written to /var/lib/smartmontools/smartd.KINGSTON_SNV3S500G-0000000000000003-n1.nvme.state
+Dec 11 15:55:39 server smartd[73649]: Device: /dev/disk/by-id/wwn-0x5000000000000001 [SAT], old test of type S not run at Thu Dec 10 02:00:00 2026 ACDT, starting now.
+Dec 11 15:55:40 server smartd[73649]: Device: /dev/disk/by-id/wwn-0x5000000000000002 [SAT], old test of type S not run at Thu Dec 10 02:00:00 2026 ACDT, starting now.
+Dec 07 02:28:19 server smartd[238508]: Device: /dev/disk/by-id/wwn-0x5000000000000004 [SAT], skip scheduled Short Self-Test; 50% remaining of current Self-Test.
