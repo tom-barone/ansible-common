@@ -203,3 +203,10 @@ Nov 30 01:55:26 server tailscaled[735]: netstack: decrementing connsInFlightByCl
 Dec 02 01:46:10 server tailscaled[735]: peerapi: handleDNS fwd error: waiting for response or error from [127.0.0.53:53]: context canceled
 Dec 03 05:16:41 server tailscaled[131840]: opened 2 of 2 TUN queues
 Dec 03 05:16:41 server tailscaled[131840]: logtail: internet back up
+Dec 13 03:00:07 server tailscaled[645472]: wgengine status error: engine closing; no status
+Dec 13 03:00:08 server tailscaled[2993365]: RAW-STDERR: ***
+Dec 13 03:00:08 server tailscaled[2993365]: RAW-STDERR: *** Lines prefixed with RAW-STDERR below bypassed logtail and probably come from a previous run of the program
+Dec 13 03:00:08 server tailscaled[2993365]: RAW-STDERR: ***
+Dec 13 03:00:08 server tailscaled[2993365]: RAW-STDERR:
+Dec 13 03:00:08 server tailscaled[2993365]: RAW-STDERR: ating tailscale0 addresses for cleanup failed: failed to look up link \"tailscale0\": Link not found\n"}
+Dec 13 03:00:09 quilava tailscaled[2302978]: RAW-STDERR: merating tailscale0 addresses for cleanup failed: failed to look up link \"tailscale0\": Link not found\n"}
