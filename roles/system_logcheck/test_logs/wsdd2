@@ -1,2 +1,7 @@
 Nov 29 20:39:46 server wsdd2[367740]: llmnr-tcp-v4: open_ep: bind: Address already in use
 Nov 29 20:39:46 server wsdd2[367740]: llmnr-tcp-v6: open_ep: bind: Address already in use
+Dec 11 06:24:39 server wsdd2[2193]: 'Terminated' signal received.
+Dec 11 06:24:39 server wsdd2[2193]: terminating.
+Dec 11 06:24:39 server wsdd2[59334]: cannot read additional dns hostnames from testparm
+Dec 11 06:24:39 server wsdd2[59334]: cannot read netbios aliases from testparm
+Dec 11 06:24:39 server wsdd2[59334]: starting.
