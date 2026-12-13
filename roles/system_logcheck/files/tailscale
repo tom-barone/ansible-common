@@ -157,3 +157,7 @@
 .* .*tailscaled.*: netstack: decrementing connsInFlightByClient\[.*\] because the packet was not handled; new value is [0-9]+$
 .* .*tailscaled.*: opened [0-9]+ of [0-9]+ TUN queues$
 .* .*tailscaled.*: logtail: internet back up$
+.* .*tailscaled.*: wgengine status error: engine closing; no status$
+.* .*tailscaled.*: RAW-STDERR: ?$
+.* .*tailscaled.*: RAW-STDERR: \*\*\*( Lines prefixed with RAW-STDERR below bypassed logtail and probably come from a previous run of the program)?$
+.* .*tailscaled.*: RAW-STDERR: .*tailscale0 addresses for cleanup failed: failed to look up link \\"tailscale0\\": Link not found\\n"\}$
