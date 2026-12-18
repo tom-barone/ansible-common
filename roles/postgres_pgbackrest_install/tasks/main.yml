@@ -137,11 +137,13 @@
     'Created' in postgres_pgbackrest_install_up.stderr or
     'Recreated' in postgres_pgbackrest_install_up.stderr
 
+# On first start the image runs a temporary server on the Unix socket
+# only, so check over TCP to wait for the real server
 - name: "Wait for PostgreSQL to be ready"
   ansible.builtin.command:
     cmd: >-
       docker exec {{ postgres_pgbackrest_install_container_name }}
-      pg_isready -U {{ postgres_pgbackrest_install_user }}
+      pg_isready -h localhost -U {{ postgres_pgbackrest_install_user }}
   register: "postgres_pgbackrest_install_ready"
   until: "postgres_pgbackrest_install_ready.rc == 0"
   retries: 30
