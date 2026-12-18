@@ -162,3 +162,4 @@
 .* .*tailscaled.*: RAW-STDERR: \*\*\*( Lines prefixed with RAW-STDERR below bypassed logtail and probably come from a previous run of the program)?$
 .* .*tailscaled.*: RAW-STDERR: .*tailscale0 addresses for cleanup failed: failed to look up link \\"tailscale0\\": Link not found\\n"\}$
 .* .*tailscaled.*: RAW-STDERR: sing.*systemd-resolved.*$
+.* .*tailscaled.*: CreateEndpoint error for .* -> .*: operation timed out$
