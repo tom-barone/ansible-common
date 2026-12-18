@@ -165,4 +165,5 @@
 .* .*tailscaled.*: RAW-STDERR: .*directManager\\n"\}$
 .* .*tailscaled.*: RAW-STDERR: .*route ip\+net: no such network interface\\n"\}$
 .* .*tailscaled.*: RAW-STDERR: .*systemd-resolved.* mode.*$
+.* .*tailscaled.*: RAW-STDERR: .*for cleanup failed.*failed to look up link.*$
 .* .*tailscaled.*: CreateEndpoint error for .* -> .*: operation timed out$
