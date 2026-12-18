@@ -214,3 +214,4 @@ Dec 13 07:35:44 server tailscaled[434884]: RAW-STDERR: sing \"systemd-resolved\"
 Dec 16 03:00:28 server tailscaled[3204469]: RAW-STDERR: 926327Z","proc_id":617916112,"proc_seq":6},"text":"dns: using *dns.directManager\n"}
 Dec 14 08:19:34 server tailscaled[163468]: RAW-STDERR: cleanup: route ip+net: no such network interface\n"}
 Dec 16 05:25:06 server tailscaled[434884]: CreateEndpoint error for 100.116.20.108:50179 -> 100.106.228.15:48285: operation timed out
+Dec 18 05:40:16 server tailscaled[585175]: RAW-STDERR: g \"systemd-resolved\" mode\n"}

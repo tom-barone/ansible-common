@@ -164,4 +164,5 @@
 .* .*tailscaled.*: RAW-STDERR: sing.*systemd-resolved.*$
 .* .*tailscaled.*: RAW-STDERR: .*directManager\\n"\}$
 .* .*tailscaled.*: RAW-STDERR: .*route ip\+net: no such network interface\\n"\}$
+.* .*tailscaled.*: RAW-STDERR: .*systemd-resolved.* mode.*$
 .* .*tailscaled.*: CreateEndpoint error for .* -> .*: operation timed out$
