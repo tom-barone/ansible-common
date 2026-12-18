@@ -75,6 +75,15 @@
           - "'FAIL' not in verify_run.stdout"
           - "'All verification queries passed.' in verify_run.stdout"
 
+    # Given a backup of a data dir created by the install role
+    # When the verify script restores it as the postgres user
+    # Then pgbackrest maps every owner and group without a warning
+    - name: "Assert restore logged no warnings"
+      ansible.builtin.assert:
+        that:
+          - "'WARN' not in verify_run.stdout"
+          - "'WARN' not in verify_run.stderr"
+
     - name: "Check for leftover verify container"
       ansible.builtin.command:
         cmd: >-
