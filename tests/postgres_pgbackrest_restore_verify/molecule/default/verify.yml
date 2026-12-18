@@ -71,9 +71,9 @@
       ansible.builtin.assert:
         that:
           - "verify_run.rc == 0"
-          - "'PASS' in verify_run.stdout"
+          - "'INFO: Query 1 passed' in verify_run.stdout"
           - "'FAIL' not in verify_run.stdout"
-          - "'All verification queries passed.' in verify_run.stdout"
+          - "'INFO: All verification queries passed.' in verify_run.stdout"
 
     # Given a backup of a data dir created by the install role
     # When the verify script restores it as the postgres user
@@ -83,6 +83,16 @@
         that:
           - "'WARN' not in verify_run.stdout"
           - "'WARN' not in verify_run.stderr"
+
+    # Given the script output is filtered by logcheck on the INFO label
+    # When the verify script succeeds
+    # Then every line it prints carries the INFO label
+    - name: "Assert every output line is labelled INFO"
+      ansible.builtin.assert:
+        that:
+          - >-
+            (verify_run.stdout_lines + verify_run.stderr_lines)
+            | reject('search', 'INFO: ') | list | length == 0
 
     - name: "Check for leftover verify container"
       ansible.builtin.command:
