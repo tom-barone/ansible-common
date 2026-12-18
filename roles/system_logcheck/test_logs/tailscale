@@ -204,16 +204,17 @@ Dec 02 01:46:10 server tailscaled[735]: peerapi: handleDNS fwd error: waiting fo
 Dec 03 05:16:41 server tailscaled[131840]: opened 2 of 2 TUN queues
 Dec 03 05:16:41 server tailscaled[131840]: logtail: internet back up
 Dec 13 03:00:07 server tailscaled[645472]: wgengine status error: engine closing; no status
-Dec 13 03:00:08 server tailscaled[2993365]: RAW-STDERR: ***
-Dec 13 03:00:08 server tailscaled[2993365]: RAW-STDERR: *** Lines prefixed with RAW-STDERR below bypassed logtail and probably come from a previous run of the program
-Dec 13 03:00:08 server tailscaled[2993365]: RAW-STDERR: ***
-Dec 13 03:00:08 server tailscaled[2993365]: RAW-STDERR:
-Dec 13 03:00:08 server tailscaled[2993365]: RAW-STDERR: ating tailscale0 addresses for cleanup failed: failed to look up link \"tailscale0\": Link not found\n"}
-Dec 13 03:00:09 server tailscaled[2302978]: RAW-STDERR: merating tailscale0 addresses for cleanup failed: failed to look up link \"tailscale0\": Link not found\n"}
+Dec 13 03:00:08 server tailscaled[299336]: RAW-STDERR: ***
+Dec 13 03:00:08 server tailscaled[299336]: RAW-STDERR: *** Lines prefixed with RAW-STDERR below bypassed logtail and probably come from a previous run of the program
+Dec 13 03:00:08 server tailscaled[299336]: RAW-STDERR: ***
+Dec 13 03:00:08 server tailscaled[299336]: RAW-STDERR:
+Dec 13 03:00:08 server tailscaled[299336]: RAW-STDERR: ating tailscale0 addresses for cleanup failed: failed to look up link \"tailscale0\": Link not found\n"}
+Dec 13 03:00:09 server tailscaled[230297]: RAW-STDERR: merating tailscale0 addresses for cleanup failed: failed to look up link \"tailscale0\": Link not found\n"}
 Dec 13 07:35:44 server tailscaled[434884]: RAW-STDERR: sing \"systemd-resolved\" mode\n"}
-Dec 16 03:00:28 server tailscaled[3204469]: RAW-STDERR: 926327Z","proc_id":617916112,"proc_seq":6},"text":"dns: using *dns.directManager\n"}
+Dec 16 03:00:28 server tailscaled[320446]: RAW-STDERR: 926327Z","proc_id":617916112,"proc_seq":6},"text":"dns: using *dns.directManager\n"}
 Dec 14 08:19:34 server tailscaled[163468]: RAW-STDERR: cleanup: route ip+net: no such network interface\n"}
-Dec 16 05:25:06 server tailscaled[434884]: CreateEndpoint error for 100.116.20.108:50179 -> 100.106.228.15:48285: operation timed out
 Dec 18 05:40:16 server tailscaled[585175]: RAW-STDERR: g \"systemd-resolved\" mode\n"}
-Dec 18 06:56:54 server tailscaled[2665644]: RAW-STDERR: ses for cleanup failed: failed to look up link \"tailscale0\": Link not found\n"}
-Dec 18 07:05:03 server tailscaled[1847039]: RAW-STDERR:  for cleanup failed: failed to look up link \"tailscale0\": Link not found\n"}
+Dec 18 06:56:54 server tailscaled[266564]: RAW-STDERR: ses for cleanup failed: failed to look up link \"tailscale0\": Link not found\n"}
+Dec 18 07:05:03 server tailscaled[184703]: RAW-STDERR:  for cleanup failed: failed to look up link \"tailscale0\": Link not found\n"}
+Dec 18 07:13:13 server tailscaled[542150]: RAW-STDERR: work interface\n"}
+Dec 16 05:25:06 server tailscaled[434884]: CreateEndpoint error for 100.116.20.108:50179 -> 100.106.228.15:48285: operation timed out
