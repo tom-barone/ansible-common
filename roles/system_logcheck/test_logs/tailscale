@@ -211,4 +211,6 @@ Dec 13 03:00:08 server tailscaled[2993365]: RAW-STDERR:
 Dec 13 03:00:08 server tailscaled[2993365]: RAW-STDERR: ating tailscale0 addresses for cleanup failed: failed to look up link \"tailscale0\": Link not found\n"}
 Dec 13 03:00:09 server tailscaled[2302978]: RAW-STDERR: merating tailscale0 addresses for cleanup failed: failed to look up link \"tailscale0\": Link not found\n"}
 Dec 13 07:35:44 server tailscaled[434884]: RAW-STDERR: sing \"systemd-resolved\" mode\n"}
+Dec 16 03:00:28 server tailscaled[3204469]: RAW-STDERR: 926327Z","proc_id":617916112,"proc_seq":6},"text":"dns: using *dns.directManager\n"}
+Dec 14 08:19:34 server tailscaled[163468]: RAW-STDERR: cleanup: route ip+net: no such network interface\n"}
 Dec 16 05:25:06 server tailscaled[434884]: CreateEndpoint error for 100.116.20.108:50179 -> 100.106.228.15:48285: operation timed out
