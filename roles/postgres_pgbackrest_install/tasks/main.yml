@@ -53,9 +53,15 @@
     group: "{{ postgres_pgbackrest_install_container_gid }}"
     mode: "0600"
 
+# The image entrypoint creates a missing PGDATA as root and then only
+# changes its owner, which leaves group root in every backup manifest.
+# Creating PGDATA here gives it the postgres group.
 - name: "Create data directory"
   ansible.builtin.file:
-    path: "{{ postgres_pgbackrest_install_dir }}/data"
+    path: >-
+      {{ postgres_pgbackrest_install_dir }}/data/{{
+      postgres_pgbackrest_install_version.split(".") | first
+      }}/docker
     state: "directory"
     owner: "{{ postgres_pgbackrest_install_container_uid }}"
     group: "{{ postgres_pgbackrest_install_container_gid }}"

@@ -6,3 +6,23 @@ Dec 07 03:02:03 server backup.sh[25227]: 2026-12-07 03:02:03.103 P00   INFO: ful
 Dec 07 03:02:03 server backup.sh[25227]: 2026-12-07 03:02:03.103 P00   INFO: backup command end: completed successfully (71471ms)
 Dec 07 03:02:03 server backup.sh[25227]: 2026-12-07 03:02:03.103 P00   INFO: expire command begin 2.60.1: --exec-id=425-eefbc83f --log-level-console=info --log-level-file=off --repo=1 --repo1-cipher-pass=<redacted> --repo1-cipher-type=aes-256-cbc --repo1-path=/backups/postgres --repo1-retention-full=4 --repo1-s3-bucket=example --repo1-s3-endpoint=s3.ap-southeast-2.wasabisys.com --repo1-s3-key=<redacted> --repo1-s3-key-secret=<redacted> --repo1-s3-region=ap-southeast-2 --repo1-s3-uri-style=path --repo1-type=s3 --stanza=main
 Dec 07 03:02:03 server backup.sh[25227]: 2026-12-07 03:02:03.149 P00   INFO: expire command end: completed successfully (46ms)
+Dec 13 05:00:42 server verify.sh[289255]: INFO: Running pgbackrest verify for repo1...
+Dec 13 05:05:58 server verify.sh[289255]: 2026-12-13 05:00:43.162 P00   INFO: verify command begin 2.60.1: --exec-id=53656-17647d46 --log-level-console=info --log-level-file=off --repo=1 --repo1-cipher-pass=<redacted> --repo1-cipher-type=aes-256-cbc --repo1-path=/backups/postgres --repo1-s3-bucket=example --repo1-s3-endpoint=s3.ap-southeast-2.wasabisys.com --repo1-s3-key=<redacted> --repo1-s3-key-secret=<redacted> --repo1-s3-region=ap-southeast-2 --repo1-s3-uri-style=path --repo1-type=s3 --stanza=main
+Dec 13 05:05:58 server verify.sh[289255]: 2026-12-13 05:05:58.260 P00   INFO: verify command end: completed successfully (315102ms)
+Dec 13 05:05:58 server verify.sh[289255]: INFO: pgbackrest verify passed for repo1.
+Dec 13 05:05:58 server verify.sh[289255]: INFO: All repositories verified.
+Dec 13 06:00:43 server verify.sh[290935]: INFO: Restoring latest backup...
+Dec 13 06:00:43 server verify.sh[290952]: 2026-12-13 06:00:43.435 P00   INFO: restore command begin 2.60.1: --archive-mode=off --exec-id=1-3699e3a8 --log-level-console=info --log-level-file=off --pg1-path=/var/lib/postgresql/18/docker --repo1-cipher-pass=<redacted> --repo1-cipher-type=aes-256-cbc --repo1-path=/backups/postgres --repo1-s3-bucket=example --repo1-s3-endpoint=s3.ap-southeast-2.wasabisys.com --repo1-s3-key=<redacted> --repo1-s3-key-secret=<redacted> --repo1-s3-region=ap-southeast-2 --repo1-s3-uri-style=path --repo1-type=s3 --stanza=main
+Dec 13 06:00:43 server verify.sh[290952]: 2026-12-13 06:00:43.642 P00   INFO: repo1: restore backup set 20261213-030044F, recovery will start at 2026-12-13 03:00:44
+Dec 13 06:01:40 server verify.sh[290952]: 2026-12-13 06:01:40.213 P00   INFO: write updated /var/lib/postgresql/18/docker/postgresql.auto.conf
+Dec 13 06:01:40 server verify.sh[290952]: 2026-12-13 06:01:40.219 P00   INFO: restore global/pg_control (performed last to ensure aborted restores cannot be started)
+Dec 13 06:01:40 server verify.sh[290952]: 2026-12-13 06:01:40.220 P00   INFO: restore size = 57.2MB, file total = 2502
+Dec 13 06:01:40 server verify.sh[290952]: 2026-12-13 06:01:40.221 P00   INFO: restore command end: completed successfully (56790ms)
+Dec 13 06:01:40 server verify.sh[290935]: INFO: Starting temporary postgres container...
+Dec 13 06:01:40 server verify.sh[290935]: INFO: Waiting for postgres to finish recovery and promote...
+Dec 13 06:01:43 server verify.sh[290935]: INFO: Postgres is ready.
+Dec 13 06:01:43 server verify.sh[290935]: INFO: Restore complete. Running verification queries...
+Dec 13 06:01:43 server verify.sh[290935]: INFO: Running query 1: SELECT count(*) FROM schema_migrations;
+Dec 13 06:01:43 server verify.sh[290935]: INFO: Query 1 passed, returned '35'
+Dec 13 06:01:43 server verify.sh[290935]: INFO: All verification queries passed.
+Dec 13 06:01:43 server verify.sh[290935]: INFO: Cleaning up temporary postgres container and restore dir...
