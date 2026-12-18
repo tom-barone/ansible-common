@@ -41,9 +41,11 @@
           postgres:18.3
       changed_when: true
 
+    # On first start the image runs a temporary server on the Unix socket
+    # only, so check over TCP to wait for the real server
     - name: "Wait for postgres to be ready"
       ansible.builtin.command:
-        cmd: "docker exec immich_postgres pg_isready -U postgres"
+        cmd: "docker exec immich_postgres pg_isready -h localhost -U postgres"
       register: "postgres_ready"
       until: "postgres_ready.rc == 0"
       retries: 15
