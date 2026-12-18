@@ -9,6 +9,7 @@
 .* .*systemd.*: Finish.* .* - .*\.$
 .* .*systemd.*: .*: Deactivated successfully\.$
 .* .*wpa_supplicant.*: .*: CTRL-EVENT-BEACON-LOSS.*$
+.* .*wpa_supplicant.*: Successfully initialized wpa_supplicant$
 .* .*dmeventd.*: No longer monitoring thin pool.*$
 .* .*dmeventd.*: Monitoring thin pool.*$
 .* .*sh\[.*\]: Completed socket interaction for boot stage .*$
