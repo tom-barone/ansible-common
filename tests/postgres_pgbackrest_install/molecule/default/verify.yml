@@ -113,9 +113,9 @@
       ansible.builtin.assert:
         that:
           - "verify_run.rc == 0"
-          - "'PASS' in verify_run.stdout"
+          - "'INFO: pgbackrest verify passed' in verify_run.stdout"
           - "'FAIL' not in verify_run.stdout"
-          - "'All repositories verified.' in verify_run.stdout"
+          - "'INFO: All repositories verified.' in verify_run.stdout"
 
     - name: "Get timer status"
       ansible.builtin.systemd:
