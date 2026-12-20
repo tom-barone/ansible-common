@@ -16,10 +16,12 @@
     traefik_install_arch: >-
       {{ 'arm64' if ansible_facts["architecture"] == 'aarch64' else 'amd64' }}
 
-- name: "Check if binary exists"
-  ansible.builtin.stat:
-    path: "{{ traefik_install_binary_path }}"
-  register: "traefik_install_binary"
+- name: "Get installed version"
+  ansible.builtin.command:
+    cmd: "{{ traefik_install_binary_path }} version"
+  register: "traefik_install_installed"
+  changed_when: false
+  failed_when: false
 
 - name: "Build download URL"
   vars:
@@ -33,22 +35,28 @@
       {{ traefik_install_base }}/releases/download/v{{
       traefik_install_version }}/{{ traefik_install_file }}
 
-- name: "Download tarball"
-  ansible.builtin.get_url:
-    url: "{{ traefik_install_url }}"
-    dest: "/tmp/traefik.tar.gz"
-    mode: "0644"
-  when: "not traefik_install_binary.stat.exists"
+- name: "Install binary"
+  when: >-
+    traefik_install_installed.stdout is not search(
+      '^Version: +' ~ (traefik_install_version | regex_escape) ~ '$',
+      multiline=true
+    )
+  block:
+    - name: "Download tarball"
+      ansible.builtin.get_url:
+        url: "{{ traefik_install_url }}"
+        dest: "/tmp/traefik.tar.gz"
+        mode: "0644"
+        force: true
 
-- name: "Extract binary"
-  ansible.builtin.unarchive:
-    src: "/tmp/traefik.tar.gz"
-    dest: "/usr/local/bin"
-    remote_src: true
-    include:
-      - "traefik"
-  when: "not traefik_install_binary.stat.exists"
-  notify: "Restart traefik"
+    - name: "Extract binary"
+      ansible.builtin.unarchive:
+        src: "/tmp/traefik.tar.gz"
+        dest: "/usr/local/bin"
+        remote_src: true
+        include:
+          - "traefik"
+      notify: "Restart traefik"
 
 - name: "Set binary permissions"
   ansible.builtin.file:

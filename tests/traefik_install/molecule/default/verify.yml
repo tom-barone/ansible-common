@@ -159,3 +159,23 @@
       ansible.builtin.assert:
         that:
           - "'certificatesResolvers' in _traefik_tcp_config.content | b64decode"
+
+    # Given traefik is installed at the default version
+    # When the role is applied with another version
+    # Then the binary reports that version
+    - name: "Apply the role with another version"
+      ansible.builtin.include_role:
+        name: "traefik_install"
+      vars:
+        traefik_install_version: "3.8.0"
+
+    - name: "Get installed version"
+      ansible.builtin.command:
+        cmd: "/usr/local/bin/traefik version"
+      register: "_traefik_version"
+      changed_when: false
+
+    - name: "Assert the binary reports the other version"
+      ansible.builtin.assert:
+        that:
+          - "'Version:      3.8.0' in _traefik_version.stdout_lines"
