@@ -53,6 +53,22 @@
         port: 8080
         timeout: 5
 
+    # Given traefik was installed with dashboard enabled
+    # When we read the entry points from the API
+    # Then every entry point deletes request headers with an alias name
+    - name: "Read entry points from the API"
+      ansible.builtin.uri:
+        url: "http://localhost:8080/api/entrypoints"
+      register: "_traefik_entrypoints"
+
+    - name: "Assert every entry point deletes alias headers"
+      ansible.builtin.assert:
+        that:
+          - >-
+            _traefik_entrypoints.json
+            | map(attribute='http.aliasHeadersStrategy') | unique
+            == ['delete']
+
     # Given traefik was installed with routes
     # When we read the routes config
     # Then the passthrough route forwards TLS unterminated and the
