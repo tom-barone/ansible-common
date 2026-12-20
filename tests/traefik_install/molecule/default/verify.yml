@@ -153,6 +153,14 @@
           - "'email: test@example.com' in _config_content"
           - "'httpChallenge' in _config_content"
 
+    # Given traefik was installed
+    # When we read the traefik journal
+    # Then it contains a line at the warning level
+    - name: "Assert traefik logs warnings"
+      ansible.builtin.assert:
+        that:
+          - "' WRN ' in _traefik_journal.stdout"
+
     # Given only a TLS terminated TCP route is configured
     # When we read the traefik config
     # Then it still contains the ACME certificate resolver
