@@ -104,6 +104,10 @@ def main():
         dockerfile = (
             f"FROM {BASE_DOCKER_IMAGE}\n"
             "RUN apt-get --option Acquire::Retries=6 update --error-on=any\n"
+            # systemd-binfmt replaces every entry in the kernel's emulator
+            # table with the image's own. A privileged container shares
+            # that table with its host, which would lose its emulators.
+            "RUN systemctl mask systemd-binfmt.service\n"
         )
         cmd = ["docker", "build", "--quiet", "--tag", MOLECULE_DOCKER_IMAGE, "-"]
         if subprocess.run(cmd, input=dockerfile, text=True).returncode != 0:
