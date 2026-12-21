@@ -69,6 +69,31 @@
             | map(attribute='http.aliasHeadersStrategy') | unique
             == ['delete']
 
+    # Given a TLS terminated route for api.example.com
+    # When we request a path with an encoded slash on each entry point
+    # Then traefik rejects the request
+    - name: "Check a path with an encoded slash is rejected"
+      ansible.builtin.uri:
+        url: "{{ item }}/a%2Fb"
+        headers:
+          Host: "api.example.com"
+        validate_certs: false
+        status_code: 400
+      loop:
+        - "http://localhost"
+        - "https://localhost"
+
+    # Given a TLS terminated route for api.example.com
+    # When we request a path without encoded characters on port 80
+    # Then traefik does not reject it and redirects to HTTPS
+    - name: "Check a path without encoded characters is not rejected"
+      ansible.builtin.uri:
+        url: "http://localhost/a/b"
+        headers:
+          Host: "api.example.com"
+        follow_redirects: "none"
+        status_code: 301
+
     # Given traefik was installed with routes
     # When we read the routes config
     # Then the passthrough route forwards TLS unterminated and the
