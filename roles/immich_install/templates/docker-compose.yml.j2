@@ -5,6 +5,7 @@ services:
     restart: "unless-stopped"
     volumes:
       - "{{ immich_install_upload_location }}:/data"
+      - "./cache:/cache"
       # The container follows the host timezone
       - "/etc/localtime:/etc/localtime:ro"
     environment:
