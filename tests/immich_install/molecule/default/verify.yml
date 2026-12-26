@@ -25,6 +25,17 @@
         that:
           - "'pong' in ping_response.content"
 
+    - name: "Get the Immich server features"
+      ansible.builtin.uri:
+        url: "http://localhost:2283/api/server/features"
+        return_content: true
+      register: "features_response"
+
+    - name: "Assert smart search is off without machine learning"
+      ansible.builtin.assert:
+        that:
+          - "not features_response.json.smartSearch"
+
     - name: "List running containers"
       ansible.builtin.command:
         cmd: "docker ps --format {% raw %}{{.Names}}{% endraw %}"
