@@ -179,12 +179,55 @@
           - "'httpChallenge' in _config_content"
 
     # Given traefik was installed
-    # When we read the traefik journal
-    # Then it contains a line at the warning level
-    - name: "Assert traefik logs warnings"
+    # When we read the traefik config
+    # Then the log level is WARN
+    - name: "Assert traefik logs at the warning level"
       ansible.builtin.assert:
         that:
-          - "' WRN ' in _traefik_journal.stdout"
+          - >-
+            (_traefik_config.content | b64decode | from_yaml).log.level
+            == 'WARN'
+
+    # Given traefik logs at the warning level
+    # When we read the traefik journal
+    # Then it has no warning about a key exchange that is not post-quantum
+    - name: "Assert traefik does not warn about the key exchange"
+      ansible.builtin.assert:
+        that:
+          - "'not post-quantum' not in _traefik_journal.stdout"
+
+    # Given a TLS terminated route for api.example.com
+    # When a client offers a post-quantum key exchange
+    # Then traefik uses it
+    - name: "Check a post-quantum key exchange is accepted"
+      ansible.builtin.command:
+        cmd: >-
+          openssl s_client -connect localhost:443
+          -servername api.example.com -groups X25519MLKEM768
+        stdin: "Q"
+      register: "_traefik_handshake"
+      changed_when: false
+      failed_when: >-
+        'Negotiated TLS1.3 group: X25519MLKEM768'
+        not in _traefik_handshake.stdout
+
+    # Given a TLS terminated route for api.example.com
+    # When a client offers only a classical key exchange, or only TLS 1.2
+    # Then traefik refuses the handshake
+    - name: "Check other TLS clients are refused"
+      ansible.builtin.command:
+        cmd: >-
+          openssl s_client -connect localhost:443
+          -servername api.example.com {{ item.option }}
+        stdin: "Q"
+      register: "_traefik_handshake"
+      changed_when: false
+      failed_when: "item.alert not in _traefik_handshake.stderr"
+      loop:
+        - option: "-groups X25519"
+          alert: "alert handshake failure"
+        - option: "-tls1_2"
+          alert: "alert protocol version"
 
     # Given only a TLS terminated TCP route is configured
     # When we read the traefik config
@@ -216,7 +259,7 @@
       ansible.builtin.include_role:
         name: "traefik_install"
       vars:
-        traefik_install_version: "3.8.0"
+        traefik_install_version: "3.8.2"
 
     - name: "Get installed version"
       ansible.builtin.command:
@@ -227,4 +270,4 @@
     - name: "Assert the binary reports the other version"
       ansible.builtin.assert:
         that:
-          - "'Version:      3.8.0' in _traefik_version.stdout_lines"
+          - "'Version:      3.8.2' in _traefik_version.stdout_lines"
