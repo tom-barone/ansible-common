@@ -27,8 +27,12 @@
 #   - domain: "mqtt.example.com"
 #     destination: "192.168.1.30"
 #     port: 1883
+#
+# TLS terminated routes, HTTP and TCP, only accept clients that support
+# TLS 1.3 with a post-quantum key exchange. All other clients are refused.
 
-# Traefik version to install (no "v" prefix).
+# Traefik version to install (no "v" prefix). Must be 3.8.2 or later: older
+# versions do not start with the TLS settings of this role.
 traefik_install_version: "3.8.3"
 
 # Directory holding traefik.yml, routes.yml and the ACME certificate store.

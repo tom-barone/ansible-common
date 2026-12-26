@@ -26,7 +26,17 @@ entryPoints:
     http:
       encodedCharacters: *encoded_characters
 
+serversTransport:
+  minVersion: VersionTLS13
+  curvePreferences:
+    - X25519MLKEM768
+    - SecP256r1MLKEM768
+    - SecP384r1MLKEM1024
+
 providers:
+  # A throttled file provider can load after traefik applies its built-in TLS
+  # options
+  providersThrottleDuration: 0
   file:
     filename: {{ traefik_install_config_dir }}/routes.yml
     watch: false
