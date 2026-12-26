@@ -15,7 +15,7 @@ services:
       DB_DATABASE_NAME: "{{ immich_install_db_database_name }}"
       REDIS_HOSTNAME: "redis"
 {% if not immich_install_machine_learning %}
-      IMMICH_MACHINE_LEARNING_ENABLED: "false"
+      IMMICH_CONFIG_MACHINE_LEARNING_ENABLED: "false"
 {% endif %}
     ports:
       - "{{ immich_install_host }}:{{ immich_install_port }}:2283"
